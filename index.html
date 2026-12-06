@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小論文作成講座 特設ポータル | 長野県豊科高等学校</title>
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#091322',
+              900: '#0F1E36',
+              800: '#162A4A',
+              700: '#1E3A63',
+              50: '#F0F4F9',
+            },
+            emerald: {
+              600: '#059669',
+              500: '#10B981',
+              100: '#D1FAE5',
+              50: '#ECFDF5',
+            },
+            gold: {
+              500: '#D49A2A',
+              400: '#E5B24C',
+              100: '#FBF3E4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- =========================================================================
+       【管理者向け設定エリア】各メニューのリンク先URLはここから一括変更できます
+       ※ HTML最下部の <script> 内にある PORTAL_CONFIG を書き換えてください。
+  ========================================================================== -->
+
+  <!-- ナビゲーションヘッダー -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-sm group-hover:bg-emerald-600 transition-colors">
+          <i data-lucide="pen-tool" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="block text-[11px] font-bold text-slate-500 leading-tight">長野県豊科高等学校</span>
+          <span class="font-black text-sm sm:text-base text-navy-900 tracking-tight">小論文作成講座 特設ポータル</span>
+        </div>
+      </a>
+
+      <!-- デスクトップナビ（4メニュー直結） -->
+      <nav class="hidden md:flex items-center gap-5 text-xs lg:text-sm font-bold text-slate-600">
+        <button onclick="handleMenuAction('download')" class="hover:text-navy-900 flex items-center gap-1.5 py-2 transition-colors">
+          <i data-lucide="file-down" class="w-4 h-4 text-emerald-600"></i>
+          <span>資料ダウンロード</span>
+        </button>
+        <button onclick="handleMenuAction('aiReview')" class="hover:text-navy-900 flex items-center gap-1.5 py-2 transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4 text-navy-700"></i>
+          <span>AI添削</span>
+        </button>
+        <button onclick="handleMenuAction('aiDetect')" class="hover:text-navy-900 flex items-center gap-1.5 py-2 transition-colors">
+          <i data-lucide="scan-search" class="w-4 h-4 text-gold-500"></i>
+          <span>AI判定（はやあきつ）</span>
+        </button>
+        <button onclick="handleMenuAction('contact')" class="px-4 py-2 rounded-lg bg-navy-900 text-white hover:bg-navy-800 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>問い合わせ</span>
+        </button>
+      </nav>
+
+      <!-- モバイルメニューボタン -->
+      <button id="mobile-menu-btn" aria-label="メニューを開く" class="md:hidden p-2 rounded-lg text-navy-900 hover:bg-slate-100 transition-colors">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- モバイルドロワー -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1.5 shadow-lg">
+      <button onclick="handleMenuAction('download'); closeMobileMenu();" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-50 text-sm font-bold text-navy-900 flex items-center gap-2.5">
+        <i data-lucide="file-down" class="w-4 h-4 text-emerald-600"></i> 資料ダウンロード
+      </button>
+      <button onclick="handleMenuAction('aiReview'); closeMobileMenu();" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-50 text-sm font-bold text-navy-900 flex items-center gap-2.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-navy-700"></i> AI添削
+      </button>
+      <button onclick="handleMenuAction('aiDetect'); closeMobileMenu();" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-50 text-sm font-bold text-navy-900 flex items-center gap-2.5">
+        <i data-lucide="scan-search" class="w-4 h-4 text-gold-500"></i> AI判定ツール（AI はやあきつ）
+      </button>
+      <button onclick="handleMenuAction('contact'); closeMobileMenu();" class="w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-50 text-sm font-bold text-navy-900 flex items-center gap-2.5">
+        <i data-lucide="mail" class="w-4 h-4 text-slate-600"></i> 問い合わせ
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. ヒーローセクション -->
+  <section class="relative bg-white border-b border-slate-200/80 overflow-hidden">
+    <!-- 上品な背景アクセント -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-32 right-0 w-[500px] h-[500px] rounded-full bg-emerald-50/80 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-24 w-[400px] h-[400px] rounded-full bg-navy-50/90 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <!-- 開催バッジ -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900 text-white text-xs sm:text-sm font-bold mb-5 shadow-xs">
+          <i data-lucide="calendar-days" class="w-4 h-4 text-gold-400"></i>
+          <span>2026年12月17日(木) 開催｜長野県豊科高等学校</span>
+        </div>
+
+        <!-- メインタイトル -->
+        <h1 class="text-3xl sm:text-5xl font-black text-navy-900 tracking-tight leading-tight mb-4">
+          小論文作成講座 <span class="text-emerald-600">特設ポータル</span>
+        </h1>
+
+        <!-- サブコピー -->
+        <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed mb-6">
+          「感想」から「論理的な意見」へ。<br class="hidden sm:inline">
+          基礎の型から実践演習、AI活用リテラシーまでを網羅した学習サポートサイト。
+        </p>
+
+        <!-- 講師クレジット -->
+        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs sm:text-sm">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+            <i data-lucide="award" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="text-slate-500 text-[11px] block">講座講師・監修</span>
+            <span class="font-bold text-navy-900">キャリアコンサルタント 高橋 知也（KOKUZO）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. メインメニュー（4つのカード型ナビゲーション・グリッド） -->
+  <main class="flex-grow">
+    <section id="portal-menu" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+        <div>
+          <span class="text-xs font-black tracking-widest text-emerald-600 uppercase">PORTAL MENU</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">学習ツール・メニュー一覧</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">目的に合わせて各メニューを選択してください</p>
+      </div>
+
+      <!-- 4カード構成（モバイル1列・タブレット/PC 2列） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- ① 資料ダウンロード -->
+        <article class="group bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200/80 hover:border-emerald-600 shadow-xs hover:shadow-xl transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                <i data-lucide="file-down" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">MENU 01｜PDF配布</span>
+            </div>
+            <div class="text-xs font-bold text-emerald-600 mb-1">講座テキスト・ワークシートPDF</div>
+            <h3 class="text-xl sm:text-2xl font-black text-navy-900 mb-3">資料ダウンロード</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              本日使用する講座テキスト（小論文の型・3 WHAT/3W/1H設計図・進路別出題傾向・練習問題）のPDFデータをダウンロードできます。
+            </p>
+          </div>
+          <div>
+            <!-- URL差し替え時は PORTAL_CONFIG.downloadUrl を編集 -->
+            <button onclick="handleMenuAction('download')" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer">
+              <i data-lucide="download" class="w-5 h-5"></i>
+              <span>資料をダウンロードする</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- ② AI添削 -->
+        <article class="group bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200/80 hover:border-navy-800 shadow-xs hover:shadow-xl transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-navy-50 text-navy-900 border border-slate-200 flex items-center justify-center shrink-0 group-hover:bg-navy-900 group-hover:text-white transition-colors">
+                <i data-lucide="sparkles" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-800 text-xs font-bold">MENU 02｜AIフィードバック</span>
+            </div>
+            <div class="text-xs font-bold text-navy-700 mb-1">小論文・志望理由書 フィードバックシステム</div>
+            <h3 class="text-xl sm:text-2xl font-black text-navy-900 mb-3">AI添削</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              書いた小論文の構成・論理性・表記ルール（話し言葉や「思う」の多用など）をAIが分析し、改善のヒントを提示します。
+            </p>
+          </div>
+          <div>
+            <!-- URL差し替え時は PORTAL_CONFIG.aiReviewUrl を編集 -->
+            <a id="link-aiReview" href="#ai-review-tool" onclick="return handleMenuAction('aiReview', event)" class="w-full py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all">
+              <i data-lucide="bot" class="w-5 h-5 text-gold-400"></i>
+              <span>AI添削ツールを開く</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-80"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- ③ AIで作成したかどうか判定するツール（AI はやあきつ） -->
+        <article class="group bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200/80 hover:border-gold-500 shadow-xs hover:shadow-xl transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gold-100 text-navy-900 border border-gold-400/40 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-navy-900 transition-colors">
+                <i data-lucide="scan-search" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-gold-100 text-navy-900 text-xs font-bold">MENU 03｜AIリテラシー</span>
+            </div>
+            <div class="text-xs font-bold text-gold-500 mb-1">文章のオリジナリティ・AI生成度チェック</div>
+            <h3 class="text-xl sm:text-2xl font-black text-navy-900 mb-3">
+              AIで作成したかどうか判定するツール<span class="block sm:inline sm:ml-1.5 text-base font-extrabold text-emerald-700">（AI はやあきつ）</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              提出前の文章にAI特有の表現パターンが含まれていないかを診断します。AIを「思考の相棒」として正しく使いこなすためのセルフチェックツールです。
+            </p>
+          </div>
+          <div>
+            <!-- URL差し替え時は PORTAL_CONFIG.aiDetectUrl を編集 -->
+            <a id="link-aiDetect" href="#ai-hayaakitsu-tool" onclick="return handleMenuAction('aiDetect', event)" class="w-full py-3.5 px-5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-black text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+              <span>判定ツールを起動する</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-80"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- ④ 問い合わせ -->
+        <article class="group bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200/80 hover:border-slate-700 shadow-xs hover:shadow-xl transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0 group-hover:bg-slate-800 group-hover:text-white transition-colors">
+                <i data-lucide="mail-question" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">MENU 04｜質問・相談</span>
+            </div>
+            <div class="text-xs font-bold text-slate-500 mb-1">講座・進路・小論文に関する質問窓口</div>
+            <h3 class="text-xl sm:text-2xl font-black text-navy-900 mb-3">問い合わせ</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              講座の内容や小論文の書き方、進路相談などについて講師へ直接質問・連絡を送ることができます。
+            </p>
+          </div>
+          <div>
+            <!-- Googleフォーム等に切り替える場合は PORTAL_CONFIG.contactFormUrl を編集 -->
+            <button onclick="handleMenuAction('contact')" class="w-full py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span>問い合わせフォームを開く</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. 補足セクション（コンパクト配置：3つの鉄則 & ケンタウロスモデル） -->
+    <section class="bg-white border-t border-slate-200/80 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- 講座のポイントおさらい（3つの鉄則） -->
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center">
+              <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-lg font-black text-navy-900">講座のポイントおさらい（小論文 3つの鉄則）</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+              <span class="inline-block text-[11px] font-black text-emerald-600 mb-1">鉄則 01</span>
+              <h4 class="font-bold text-sm text-navy-900 mb-1.5">設問に正確に答える</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                問題で問われている論点を外さず、問われた数（影響と対策など）に漏れなく答えます。
+              </p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+              <span class="inline-block text-[11px] font-black text-emerald-600 mb-1">鉄則 02</span>
+              <h4 class="font-bold text-sm text-navy-900 mb-1.5">意見＋理由＋具体例</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                「序論・本論・結論」やPREP法を用い、客観的事実や体験を交えて説得力を高めます。
+              </p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+              <span class="inline-block text-[11px] font-black text-emerald-600 mb-1">鉄則 03</span>
+              <h4 class="font-bold text-sm text-navy-900 mb-1.5">書き言葉・表記ルール</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                「だ・である」調と一人称「私」を統一し、話し言葉や「〜と思う」の多用を避けます。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI活用の心得（ケンタウロスモデル） -->
+        <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 text-gold-400 text-[11px] font-bold mb-3">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+              <span>AI LITERACY GUIDE</span>
+            </div>
+            <h3 class="text-lg font-black mb-2">AI活用の心得（ケンタウロスモデル）</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              入試や就職試験で評価されるのは「あなた自身の体験と主体的な考え」です。AIに文章を丸投げするのではなく、人間の知性とAIの分析力を掛け合わせる<strong class="text-gold-400">「ケンタウロスモデル」</strong>を実践しましょう。
+            </p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10 text-xs space-y-1.5">
+            <div class="flex items-center gap-2 font-bold text-emerald-400">
+              <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+              <span>思考の整理・誤字脱字チェック・客観的添削に活用</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>仕上げは必ず「AI はやあきつ」で自分らしさを確認</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. フッター -->
+  <footer class="bg-navy-950 text-slate-300 py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div>
+          <div class="text-sm sm:text-base font-black text-white">長野県豊科高等学校 小論文作成講座（2026年12月17日）</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">運営・講師：キャリアコンサルタント 高橋 知也 / KOKUZO</div>
+        </div>
+        <a href="#" class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:text-gold-500 transition-colors">
+          <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          <span>ページの先頭へ戻る</span>
+        </a>
+      </div>
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-2">
+        <p>長野県豊科高等学校 進路指導・小論文作成講座 公式特設ポータル</p>
+        <p>&copy; 2026 Nagano Prefectural Toyoshina High School / KOKUZO</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       モーダルUI群（資料ダウンロード / ツール未設定時案内 / 問い合わせフォーム）
+  ========================================================================== -->
+
+  <!-- 1. 資料ダウンロードモーダル -->
+  <div id="modal-download" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-600 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+          <i data-lucide="file-down" class="w-5 h-5"></i>
+          <span>講座資料ダウンロード</span>
+        </div>
+        <button onclick="closeModal('modal-download')" aria-label="閉じる" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          ダウンロードしたい資料を選択してください。スマートフォン・タブレットの場合はブラウザの「ファイルに保存」から閲覧できます。
+        </p>
+
+        <!-- 配布ファイルリスト（リンク先を差し替えて使用可能） -->
+        <div class="space-y-2.5">
+          <a id="dl-file-main" href="#download-textbook-pdf" onclick="triggerFileDownload(event, '20261217_豊科高等学校_小論文作成講座テキスト.pdf', 'downloadUrl')" class="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/50 transition-all group">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-black text-xs shrink-0">PDF</div>
+              <div>
+                <div class="text-sm font-bold text-navy-900 group-hover:text-emerald-700">小論文作成講座 テキスト全編</div>
+                <div class="text-[11px] text-slate-500">2026年12月17日(木) 配布資料（全12ページ）</div>
+              </div>
+            </div>
+            <i data-lucide="download" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+          </a>
+
+          <a id="dl-file-sheet" href="#download-worksheet-pdf" onclick="triggerFileDownload(event, '小論文設計図ワークシート_3WHAT_3W_1H.pdf', 'worksheetUrl')" class="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/50 transition-all group">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-navy-50 text-navy-800 flex items-center justify-center font-black text-xs shrink-0">WORK</div>
+              <div>
+                <div class="text-sm font-bold text-navy-900 group-hover:text-emerald-700">3 WHAT・3W・1H 設計図ワークシート</div>
+                <div class="text-[11px] text-slate-500">構成メモ・原稿用紙練習用フォーマット</div>
+              </div>
+            </div>
+            <i data-lucide="download" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+          </a>
+        </div>
+
+        <!-- ダウンロード通知メッセージ領域 -->
+        <div id="download-status-box" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 外部ツールリンク案内モーダル（URL未設定時のプレースホルダー表示用） -->
+  <div id="modal-tool-info" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div id="tool-modal-title" class="font-bold text-sm sm:text-base flex items-center gap-2">
+          <i data-lucide="external-link" class="w-4 h-4 text-gold-400"></i>
+          <span>ツール起動案内</span>
+        </div>
+        <button onclick="closeModal('modal-tool-info')" aria-label="閉じる" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="tool-modal-body" class="text-sm text-slate-700 leading-relaxed"></div>
+        <div class="bg-gold-100/70 border border-gold-400/50 rounded-xl p-3.5 text-xs text-navy-900">
+          <div class="font-bold mb-1"><i data-lucide="wrench" class="w-3.5 h-3.5 inline mr-1"></i>先生・管理者の方へ（URL設定方法）</div>
+          <p class="text-slate-700">
+            このHTMLファイル内の <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono">PORTAL_CONFIG</code> に実際のツールURLを設定すると、ボタンクリックで直接ツールへ遷移するようになります。
+          </p>
+        </div>
+        <button onclick="closeModal('modal-tool-info')" class="w-full py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-colors">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 問い合わせフォームモーダル -->
+  <div id="modal-contact" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-slate-800 text-white px-6 py-4 flex items-center justify-between z-10">
+        <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+          <i data-lucide="mail" class="w-5 h-5 text-gold-400"></i>
+          <span>講座・小論文に関する問い合わせ</span>
+        </div>
+        <button onclick="closeModal('modal-contact')" aria-label="閉じる" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
+          <p class="text-xs text-slate-600 leading-relaxed">
+            講座の内容、志望理由書・小論文の書き方、進路に関する質問などを送信できます。（講師：キャリアコンサルタント 高橋 知也 宛）
+          </p>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-navy-900 mb-1">学年・クラス <span class="text-rose-500">*</span></label>
+              <input type="text" required placeholder="例：2年3組" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy-900 mb-1">氏名 <span class="text-rose-500">*</span></label>
+              <input type="text" required placeholder="例：豊科 太郎" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-navy-900 mb-1">返信用メールアドレス（任意）</label>
+            <input type="email" placeholder="example@nagano-c.ed.jp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-navy-900 mb-1">相談・質問カテゴリー</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-emerald-600">
+              <option>小論文の書き方・構成について</option>
+              <option>志望理由書・自己PRについて</option>
+              <option>AI添削・AI はやあきつの使い方について</option>
+              <option>進路選択・受験対策全般について</option>
+              <option>その他・資料に関する連絡</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-navy-900 mb-1">質問・相談内容 <span class="text-rose-500">*</span></label>
+            <textarea rows="4" required placeholder="質問したいテーマや、悩んでいるポイントを具体的に記入してください。" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>この内容で送信する</span>
+          </button>
+        </form>
+
+        <!-- 送信完了表示 -->
+        <div id="contact-success" class="hidden text-center py-6 space-y-3">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <i data-lucide="check" class="w-6 h-6"></i>
+          </div>
+          <h4 class="text-lg font-black text-navy-900">お問い合わせを受け付けました</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            ご質問ありがとうございます。内容を確認のうえ、順次回答いたします。<br>
+            <span class="text-[11px] text-slate-400">（※現在はデモ動作中です。実運用時はGoogleフォームURL等へ接続可能です）</span>
+          </p>
+          <button onclick="resetAndCloseContact()" class="mt-2 px-6 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-900">
+            ポータルに戻る
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JavaScript（URL一括設定 & インタラクション制御）
+  ========================================================================== -->
+  <script>
+    /**
+     * 【URL差し替え設定エリア】
+     * 実際の公開URLが決まったら、下記の '#' を各URL（例: 'https://...' や './files/text.pdf'）に書き換えてください。
+     */
+    const PORTAL_CONFIG = {
+      // ① 資料ダウンロード用URL（設定するとモーダル内のリンクから直接ダウンロード/表示されます）
+      downloadUrl: '#',       // 講座テキストPDFのURL
+      worksheetUrl: '#',      // ワークシートPDFのURL
+
+      // ② AI添削ツールのURL（設定すると別タブでツールが開きます）
+      aiReviewUrl: '#',
+
+      // ③ AI判定ツール（AI はやあきつ）のURL（設定すると別タブでツールが開きます）
+      aiDetectUrl: '#',
+
+      // ④ 問い合わせフォームのURL（Googleフォーム等を使う場合はURLを設定。'#'のままならページ内フォームが開きます）
+      contactFormUrl: '#'
+    };
+
+    // Lucideアイコン初期化
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // aタグのhrefにも設定を反映
+      if (PORTAL_CONFIG.aiReviewUrl !== '#') {
+        const el = document.getElementById('link-aiReview');
+        el.href = PORTAL_CONFIG.aiReviewUrl;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      }
+      if (PORTAL_CONFIG.aiDetectUrl !== '#') {
+        const el = document.getElementById('link-aiDetect');
+        el.href = PORTAL_CONFIG.aiDetectUrl;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      }
+    });
+
+    // モバイルメニュー制御
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // メニューアクション振り分け
+    function handleMenuAction(type, event) {
+      if (type === 'download') {
+        document.getElementById('download-status-box').classList.add('hidden');
+        openModal('modal-download');
+        return false;
+      }
+
+      if (type === 'aiReview') {
+        if (PORTAL_CONFIG.aiReviewUrl && PORTAL_CONFIG.aiReviewUrl !== '#') {
+          return true; // 通常のリンク遷移を許可
+        }
+        if (event) event.preventDefault();
+        showToolPlaceholder(
+          'AI添削ツール（小論文・志望理由書フィードバック）',
+          '書いた小論文の構成・論理性・表記ルールをAIがチェックする専用システムです。<br>現在、講座当日のアクセスURL設定待ちとなっています。'
+        );
+        return false;
+      }
+
+      if (type === 'aiDetect') {
+        if (PORTAL_CONFIG.aiDetectUrl && PORTAL_CONFIG.aiDetectUrl !== '#') {
+          return true; // 通常のリンク遷移を許可
+        }
+        if (event) event.preventDefault();
+        showToolPlaceholder(
+          'AI判定ツール「AI はやあきつ」',
+          '作成した文章にAI特有の生成パターンが含まれていないかを確認し、自分らしい表現へブラッシュアップするためのセルフチェックツールです。<br>現在、専用ツールの公開URL設定待ちとなっています。'
+        );
+        return false;
+      }
+
+      if (type === 'contact') {
+        if (PORTAL_CONFIG.contactFormUrl && PORTAL_CONFIG.contactFormUrl !== '#') {
+          window.open(PORTAL_CONFIG.contactFormUrl, '_blank', 'noopener,noreferrer');
+          return false;
+        }
+        openModal('modal-contact');
+        return false;
+      }
+    }
+
+    // 資料ダウンロード処理
+    function triggerFileDownload(event, fileName, configKey) {
+      const targetUrl = PORTAL_CONFIG[configKey];
+      const statusBox = document.getElementById('download-status-box');
+
+      if (targetUrl && targetUrl !== '#') {
+        // 実URLが設定されている場合はそのままダウンロード/新規タブ表示
+        event.currentTarget.href = targetUrl;
+        event.currentTarget.target = '_blank';
+        return true;
+      }
+
+      // 未設定時はスマートな準備中案内を表示
+      event.preventDefault();
+      statusBox.classList.remove('hidden');
+      statusBox.innerHTML = `
+        <div class="font-bold text-emerald-700 mb-1 flex items-center gap-1.5">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          <span>「${fileName}」のダウンロード準備中</span>
+        </div>
+        <p class="text-slate-600 leading-relaxed">
+          現在、PDFファイルのリンク先が未設定（プレースホルダー状態）です。サーバー上のPDFパスを <code class="bg-white px-1 rounded border">PORTAL_CONFIG.${configKey}</code> に設定すると即座にダウンロードが開始されます。
+        </p>
+      `;
+      lucide.createIcons();
+    }
+
+    // ツール案内モーダル表示
+    function showToolPlaceholder(title, description) {
+      document.getElementById('tool-modal-title').innerHTML = `
+        <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+        <span>${title}</span>
+      `;
+      document.getElementById('tool-modal-body').innerHTML = `<p>${description}</p>`;
+      openModal('modal-tool-info');
+      lucide.createIcons();
+    }
+
+    // 問い合わせフォーム送信デモ
+    function submitContactForm(event) {
+      event.preventDefault();
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function resetAndCloseContact() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-success').classList.add('hidden');
+      closeModal('modal-contact');
+    }
+
+    // モーダル共通開閉
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 背景クリックでモーダルを閉じる
+    ['modal-download', 'modal-tool-info', 'modal-contact'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+  </script>
+</body>
+</html>
